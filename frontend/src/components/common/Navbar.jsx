@@ -1,10 +1,17 @@
-import React from "react";
+import React, { useState } from "react";
 import { HiOutlineShoppingBag, HiOutlineUser } from "react-icons/hi";
 import { HiBars3BottomRight } from "react-icons/hi2";
 import { Link } from "react-router-dom";
 import SearchBar from "./SearchBar";
+import CardDrawer from "../layout/CardDrawer";
 
 function Navbar() {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  const toggleCardDrawer = () => {
+    setDrawerOpen(!drawerOpen);
+  };
+
   return (
     <>
       <nav className="container mx-auto flex items-center justify-between py-4 px-6">
@@ -48,7 +55,7 @@ function Navbar() {
           <Link to="/profile" className="hover:text-black">
             <HiOutlineUser className="h-6 w-6 text-gray-700" />
           </Link>
-          <button className="relative hover:text-black">
+          <button onClick={toggleCardDrawer} className="relative hover:text-black">
             <HiOutlineShoppingBag className="h-6 w-6 text-gray-700" />
             <span className="absolute -top-1 -right-2 bg-[#ea2e0e] text-white text-xs rounded-full px-2 py-0.5">
               4
@@ -65,6 +72,8 @@ function Navbar() {
           </button>
         </div>
       </nav>
+
+      <CardDrawer drawerOpen={drawerOpen} toggleCardDrawer={toggleCardDrawer} />
     </>
   );
 }
