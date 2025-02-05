@@ -1,18 +1,23 @@
-import React from 'react'
-import Header from '../common/Header'
-import Footer from '../common/Footer'
+import React from "react";
+import Header from "../common/Header";
+import Footer from "../common/Footer";
+import { Outlet } from "react-router-dom";
 
 function UserLayout() {
   return (
     <>
-        {/* Header */}
-        <Header />
+      {/* Header */}
+      <Header />
 
-        {/* Main content */}
-        {/* Footer */}
-        <Footer />
+      {/* Main content */}
+      <main>
+        <Outlet />
+      </main>
+
+      {/* Footer */}
+      <Footer />
     </>
-  )
+  );
 }
 
-export default UserLayout
+export default UserLayout;
