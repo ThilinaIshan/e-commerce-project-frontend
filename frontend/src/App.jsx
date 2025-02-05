@@ -1,13 +1,18 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import './App.css'
 import UserLayout from './components/layout/UserLayout'
+import Home from './pages/Home'
 
 function App() {
 
   return (
     <BrowserRouter>
       <Routes>
-        <Route path='/' element={<UserLayout />}>{/* User Layout */}</Route>
+        <Route path='/' element={<UserLayout />}>
+          {/* User Layout */}
+          <Route index element={<Home />} />
+        </Route>
+        
         <Route>{/* Admin Layout */}</Route>
       </Routes>
     </BrowserRouter>
