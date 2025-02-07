@@ -1,9 +1,10 @@
-import React from "react";
-import Hero from "../components/layout/Hero";
-import GenderCollectionSection from "../components/products/GenderCollectionSection";
-import NewArrivals from "../components/products/NewArrivals";
-import ProductDetaills from "../components/products/ProductDetails";
-import ProductGrid from "../components/products/ProductGrid";
+import React from 'react'
+import Hero from '../components/layout/Hero'
+import GenderCollectionSection from '../components/products/GenderCollectionSection'
+import NewArrivals from '../components/products/NewArrivals'
+import ProductDetaills from '../components/products/ProductDetails'
+import ProductGrid from '../components/products/ProductGrid'
+import FeaturedCollection from '../components/products/FeaturedCollection'
 
 function Home() {
   const placeholderProduct = [
@@ -87,26 +88,28 @@ function Home() {
         },
       ],
     },
-  ];
+  ]
 
   return (
     <div>
-      <Hero />
-      <GenderCollectionSection />
-      <NewArrivals />
+        <Hero />
+        <GenderCollectionSection />
+        <NewArrivals />
 
-      {/* best sellers */}
-      <h2 className="text-3xl text-center font-bold mb-4">Best Sellers</h2>
-      <ProductDetaills />
+        {/* best sellers */}
+        <h2 className='text-3xl text-center font-bold mb-4'>Best Sellers</h2>
+        <ProductDetaills />
 
-      <div className="lg:mx-12 md:mx-12 sm:mx-5 mx-auto">
-        <h2 className="text-3xl text-center font-bold mb-4">
-          Top Wares for Women
-        </h2>
-        <ProductGrid products={placeholderProduct} />
-      </div>
+        <div className="lg:mx-12 md:mx-12 sm:mx-5 mx-auto">
+          <h2 className='text-3xl text-center font-bold mb-4'>
+            Top Wares for Women
+          </h2>
+          <ProductGrid products={placeholderProduct} />
+        </div>
+
+        <FeaturedCollection />
     </div>
-  );
+  )
 }
 
-export default Home;
+export default Home
