@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { toast } from "sonner";
+import ProductGrid from "./ProductGrid";
 
 function ProductDetails() {
   const selectedProduct = {
@@ -23,6 +24,49 @@ function ProductDetails() {
     ],
   };
 
+  const similarProducts = [
+    {
+      _id: 1,
+      name: "Product 1",
+      price: 100,
+      images: [
+        {
+          url: "https://picsum.photos/500/500?random=2",
+        },
+      ],
+    },
+    {
+      _id: 2,
+      name: "Product 2",
+      price: 100,
+      images: [
+        {
+          url: "https://picsum.photos/500/500?random=3",
+        },
+      ],
+    },
+    {
+      _id: 3,
+      name: "Product 3",
+      price: 100,
+      images: [
+        {
+          url: "https://picsum.photos/500/500?random=4",
+        },
+      ],
+    },
+    {
+      _id: 4,
+      name: "Product 4",
+      price: 100,
+      images: [
+        {
+          url: "https://picsum.photos/500/500?random=5",
+        },
+      ],
+    },
+  ];
+
   const isFirstRender = useRef(true);
   const [mainImage, setMainImage] = useState(selectedProduct.images[0].url);
   const [selectedSize, setSelectedSize] = useState("");
@@ -37,14 +81,12 @@ function ProductDetails() {
   }, []);
 
   const handleQuantityChange = (action) => {
-    if(action === "plus")
-      setQuantity((prev) => prev + 1);
-    if(action === "minus" && quantity > 1)
-      setQuantity((prev) => prev - 1);
-  }
+    if (action === "plus") setQuantity((prev) => prev + 1);
+    if (action === "minus" && quantity > 1) setQuantity((prev) => prev - 1);
+  };
 
   const handleAddToCart = () => {
-    if(!selectedSize || !selectedColor){
+    if (!selectedSize || !selectedColor) {
       toast.error("Please select a size and color before adding to cart.", {
         duration: 1000,
       });
@@ -55,11 +97,11 @@ function ProductDetails() {
 
     setTimeout(() => {
       toast.success("Product added to Cart!", {
-        duration:1000,
+        duration: 1000,
       });
       setIsButtonDisabled(false);
-    }, 500)
-  }
+    }, 500);
+  };
 
   return (
     <div className="p-6">
@@ -145,10 +187,12 @@ function ProductDetails() {
               <p className="text-gray-700">Size:</p>
               <div className="flex gap-2 mt-2">
                 {selectedProduct.sizes.map((size) => (
-                  <button 
-                    key={size} 
+                  <button
+                    key={size}
                     onClick={() => setSelectedSize(size)}
-                    className={`px-4 py-2 rounded border ${selectedSize === size ? "bg-black text-white" : ""}`}
+                    className={`px-4 py-2 rounded border ${
+                      selectedSize === size ? "bg-black text-white" : ""
+                    }`}
                   >
                     {size}
                   </button>
@@ -159,17 +203,31 @@ function ProductDetails() {
             <div className="mb-6">
               <p className="text-gray-700">Quantity:</p>
               <div className="flex items-center space-x-4 mt-2">
-                <button onClick={() => handleQuantityChange("minus")} className="px-2 py-1 bg-gray-200 rounded text-lg">
+                <button
+                  onClick={() => handleQuantityChange("minus")}
+                  className="px-2 py-1 bg-gray-200 rounded text-lg"
+                >
                   -
                 </button>
                 <span className="text-lg">{quantity}</span>
-                <button onClick={() => handleQuantityChange("plus")} className="px-2 py-1 bg-gray-200 rounded text-lg">
+                <button
+                  onClick={() => handleQuantityChange("plus")}
+                  className="px-2 py-1 bg-gray-200 rounded text-lg"
+                >
                   +
                 </button>
               </div>
             </div>
 
-            <button onClick={handleAddToCart} disabled={isButtonDisabled} className={`bg-black text-white py-2 px-6 rounded w-full mb-4 ${isButtonDisabled ? "cursor-not-allowed opacity-50" : "hover:bg-gray-900"}`}>
+            <button
+              onClick={handleAddToCart}
+              disabled={isButtonDisabled}
+              className={`bg-black text-white py-2 px-6 rounded w-full mb-4 ${
+                isButtonDisabled
+                  ? "cursor-not-allowed opacity-50"
+                  : "hover:bg-gray-900"
+              }`}
+            >
               {isButtonDisabled ? "Adding" : "ADD TO CART"}
             </button>
 
@@ -189,6 +247,13 @@ function ProductDetails() {
               </table>
             </div>
           </div>
+        </div>
+
+        <div className="mt-20">
+          <h2 className="text-2xl text-center font-medium mb-4">
+            You May Also Like
+          </h2>
+          <ProductGrid products={similarProducts} />
         </div>
       </div>
     </div>
