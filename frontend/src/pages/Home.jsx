@@ -1,12 +1,14 @@
 import React from 'react'
 import Hero from '../components/layout/Hero'
 import GenderCollectionSection from '../components/products/GenderCollectionSection'
+import NewArrivals from '../components/products/NewArrivals'
 
 function Home() {
   return (
     <div>
         <Hero />
         <GenderCollectionSection />
+        <NewArrivals />
     </div>
   )
 }
