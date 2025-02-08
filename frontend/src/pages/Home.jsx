@@ -5,6 +5,7 @@ import NewArrivals from '../components/products/NewArrivals'
 import ProductDetaills from '../components/products/ProductDetails'
 import ProductGrid from '../components/products/ProductGrid'
 import FeaturedCollection from '../components/products/FeaturedCollection'
+import FeaturesSection from '../components/products/FeaturesSection'
 
 function Home() {
   const placeholderProduct = [
@@ -108,6 +109,8 @@ function Home() {
         </div>
 
         <FeaturedCollection />
+
+        <FeaturesSection />
     </div>
   )
 }
