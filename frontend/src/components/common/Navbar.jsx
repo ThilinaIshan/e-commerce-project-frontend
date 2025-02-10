@@ -3,7 +3,7 @@ import { HiOutlineShoppingBag, HiOutlineUser } from "react-icons/hi";
 import { HiBars3BottomRight } from "react-icons/hi2";
 import { Link } from "react-router-dom";
 import SearchBar from "./SearchBar";
-import CardDrawer from "../layout/CardDrawer";
+import CardDrawer from "../layout/CartDrawer";
 import { IoMdClose } from "react-icons/io";
 
 function Navbar() {
