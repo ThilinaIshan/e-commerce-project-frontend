@@ -8,6 +8,7 @@ function CardDrawer({ drawerOpen, toggleCardDrawer }) {
   const navigate = useNavigate();
 
   const handleCheckout = () =>{
+    toggleCardDrawer();
     navigate("/checkout");
   }
 
