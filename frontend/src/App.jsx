@@ -12,6 +12,7 @@ import Checkout from "./components/cart/Checkout";
 import OrderConfirmationPage from "./pages/OrderConfirmationPage";
 import OrderDetailsPage from "./pages/OrderDetailsPage";
 import MyOrdersPage from "./pages/MyOrdersPage";
+import AdminLayout from "./components/admin/AdminLayout";
 
 function App() {
   return (
@@ -35,7 +36,7 @@ function App() {
           <Route path="/my-orders" element={<MyOrdersPage />} />
         </Route>
 
-        <Route>{/* Admin Layout */}</Route>
+        <Route path="/admin" element={<AdminLayout />}>{/* Admin Layout */}</Route>
       </Routes>
     </BrowserRouter>
   );
