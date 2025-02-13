@@ -7,12 +7,12 @@ import { Link } from 'react-router-dom'
 
 function Footer() {
   return (
-    <footer className='border-t py-12'>
-        <div className='container mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 px-6'>
+    <footer className='border-t py-12 px-12'>
+        <div className='mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 px-6'>
             <div>
                 <h3 className='text-lg text-gray-800 mb-4'>Newsletter</h3>
                 <p className='text-gray-500 mb-4'>Be the first to hear about new product, exclusive events, and online offers</p>
-                <p className='font-medium text-sm text-gray-600 mb-6'>Sign yp and get 10% off your first order.</p>
+                <p className='font-medium text-sm text-gray-600 mb-6'>Sign up and get 10% off your first order.</p>
 
                 {/* News letter form */}
                 <form action="" className='flex'>
@@ -48,7 +48,7 @@ function Footer() {
                         <Link to="#" className='hover:text-gray-500 transition-colors'>Contact Us</Link>
                     </li>
                     <li>
-                        <Link to="#" className='hover:text-gray-500 transition-colors'>WAbout Us</Link>
+                        <Link to="#" className='hover:text-gray-500 transition-colors'>About Us</Link>
                     </li>
                     <li>
                         <Link to="#" className='hover:text-gray-500 transition-colors'>FAQs</Link>

@@ -157,7 +157,7 @@ function NewArrivals() {
           <button
             onClick={() => scroll("left")}
             disabled={!canScrollLeft}
-            className={`p-2 w-10 h-10 sm:w-12 sm:h-12 rounded-full shadow-md border ${
+            className={`p-2 w-10 h-10 sm:w-12 sm:h-12 rounded-lg shadow-md border ${
               canScrollLeft
                 ? "bg-white text-black"
                 : "bg-gray-200 text-gray-400 cursor-not-allowed"
@@ -168,7 +168,7 @@ function NewArrivals() {
           <button
             onClick={() => scroll("right")}
             disabled={!canScrollRight}
-            className={`p-2 w-10 h-10 sm:w-12 sm:h-12 rounded-full shadow-md border ${
+            className={`p-2 w-10 h-10 sm:w-12 sm:h-12 rounded-lg shadow-md border ${
               canScrollRight
                 ? "bg-white text-black"
                 : "bg-gray-200 text-gray-400 cursor-not-allowed"
