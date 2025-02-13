@@ -10,6 +10,8 @@ import CollectionPage from "./pages/CollectionPage";
 import ProductDetails from "./components/products/ProductDetails";
 import Checkout from "./components/cart/Checkout";
 import OrderConfirmationPage from "./pages/OrderConfirmationPage";
+import OrderDetailsPage from "./pages/OrderDetailsPage";
+import MyOrdersPage from "./pages/MyOrdersPage";
 
 function App() {
   return (
@@ -29,6 +31,8 @@ function App() {
             path="/order-confirmation"
             element={<OrderConfirmationPage />}
           />
+          <Route path="/order/:id" element={<OrderDetailsPage />} />
+          <Route path="/my-orders" element={<MyOrdersPage />} />
         </Route>
 
         <Route>{/* Admin Layout */}</Route>
