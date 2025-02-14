@@ -27,7 +27,7 @@ function AdminSidebar() {
 
       <nav className="flex flex-col space-y-2">
         <NavLink
-          to="admin/users"
+          to="/admin/users"
           className={({ isActive }) =>
             isActive
               ? "bg-gray-700 text-white py-3 px-4 rounded flex items-center space-x-2"
@@ -39,7 +39,7 @@ function AdminSidebar() {
         </NavLink>
 
         <NavLink
-          to="admin/products"
+          to="/admin/products"
           className={({ isActive }) =>
             isActive
               ? "bg-gray-700 text-white py-3 px-4 rounded flex items-center space-x-2"
@@ -51,7 +51,7 @@ function AdminSidebar() {
         </NavLink>
 
         <NavLink
-          to="admin/orders"
+          to="/admin/orders"
           className={({ isActive }) =>
             isActive
               ? "bg-gray-700 text-white py-3 px-4 rounded flex items-center space-x-2"
