@@ -22,8 +22,9 @@ export const fetchAllOrders = createAsyncThunk(
 );
 
 // update order delivery status
-export const updateOrderStauts = createAsyncThunk(
-  "adminOrders/updateOrderStauts",
+export const updateOrderStatus = createAsyncThunk(
+  // Fixed typo here
+  "adminOrders/updateOrderStatus",
   async ({ id, status }, { rejectWithValue }) => {
     try {
       const response = await axios.put(
@@ -43,7 +44,6 @@ export const updateOrderStauts = createAsyncThunk(
 );
 
 // delete an order
-// update order delivery status
 export const deleteOrder = createAsyncThunk(
   "adminOrders/deleteOrder",
   async (id, { rejectWithValue }) => {
@@ -96,7 +96,8 @@ const adminOrderSlice = createSlice({
         state.error = action.payload.message;
       })
       // update order status
-      .addCase(updateOrderStauts.fulfilled, (state, action) => {
+      .addCase(updateOrderStatus.fulfilled, (state, action) => {
+        // Fixed typo here
         const updatedOrder = action.payload;
         const orderIndex = state.orders.findIndex(
           (order) => order._id === updatedOrder._id

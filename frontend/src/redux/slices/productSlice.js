@@ -52,7 +52,7 @@ export const fetchProductDetails = createAsyncThunk(
 
 // async thunk to update products
 export const updateProduct = createAsyncThunk(
-  "prducts/updateProduct",
+  "products/updateProduct", // Fixed typo here from "prducts" to "products"
   async ({ id, productData }) => {
     const response = await axios.put(
       `${import.meta.env.VITE_BACKEND_URL}/api/products/${id}`,
@@ -83,7 +83,7 @@ const productSlice = createSlice({
   initialState: {
     products: [],
     selectedProduct: null, // store the details of the single product
-    similarProducts: [],
+    similarProducts: [], // store similar products separately
     loading: false,
     error: null,
     filters: {
@@ -174,7 +174,7 @@ const productSlice = createSlice({
       })
       .addCase(fetchSimilarProducts.fulfilled, (state, action) => {
         state.loading = false;
-        state.products = action.payload;
+        state.similarProducts = action.payload; // Store in a separate state
       })
       .addCase(fetchSimilarProducts.rejected, (state, action) => {
         state.loading = false;
