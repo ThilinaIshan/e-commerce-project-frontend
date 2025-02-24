@@ -17,7 +17,7 @@ export const fetchUsers = createAsyncThunk("admin/fetchUsers", async () => {
 // add the create user action
 export const addUser = createAsyncThunk(
   "admin/addUser",
-  async (useRouteLoaderData, { rejectWithValue }) => {
+  async (userData, { rejectWithValue }) => {
     try {
       const response = await axios.post(
         `${import.meta.env.VITE_BACKEND_URL}/api/admin/users`,

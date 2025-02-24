@@ -2,7 +2,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
 // Async thunk to create a checkout session
-export const createChecout = createAsyncThunk(
+export const createCheckout = createAsyncThunk(
   "checkout/createCheckout",
   async (checkoutdata, { rejectWithValue }) => {
     try {
@@ -32,15 +32,15 @@ const checkoutSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
-      .addCase(createChecout.pending, (state) => {
+      .addCase(createCheckout.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
-      .addCase(createChecout.fulfilled, (state, action) => {
+      .addCase(createCheckout.fulfilled, (state, action) => {
         state.loading = false;
         state.checkout = action.payload;
       })
-      .addCase(createChecout.rejected, (state, action) => {
+      .addCase(createCheckout.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload.message;
       });
