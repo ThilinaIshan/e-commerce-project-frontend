@@ -11,7 +11,7 @@ import adminOrderReducer from "./slices/adminOrderSlice";
 const store = configureStore({
   reducer: {
     auth: authReducer,
-    product: productReducer,
+    products: productReducer,
     cart: cartReducer,
     checkout: checkoutReducer,
     order: orderReducer,
