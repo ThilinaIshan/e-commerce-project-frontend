@@ -17,7 +17,7 @@ function FilterSidebar() {
 
   const [priceRange, setPriceRange] = useState([0, 100]);
 
-  const categories = ["Top Ware", "Bottom Ware"];
+  const categories = ["Top Wear", "Bottom Wear"];
   const colors = [
     "Red",
     "Blue",
