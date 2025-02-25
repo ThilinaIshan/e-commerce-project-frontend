@@ -2,15 +2,22 @@ import React, { useState } from "react";
 import { IoMdClose } from "react-icons/io";
 import CartContents from "../cart/CartContents";
 import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 function CardDrawer({ drawerOpen, toggleCardDrawer }) {
-
   const navigate = useNavigate();
+  const { user, guestId } = useSelector((state) => state.auth);
+  const { cart } = useSelector((state) => state.cart);
+  const userId = user ? user._id : null;
 
-  const handleCheckout = () =>{
+  const handleCheckout = () => {
     toggleCardDrawer();
-    navigate("/checkout");
-  }
+    if (!user) {
+      navigate("login?redirect=checkout");
+    } else {
+      navigate("/checkout");
+    }
+  };
 
   return (
     <div
@@ -28,19 +35,28 @@ function CardDrawer({ drawerOpen, toggleCardDrawer }) {
       {/* card content with scrollable area */}
       <div className="flex-grow p-4 overflow-y-auto">
         <h2 className="text-xl font-semibold mb-4">Your Cart</h2>
-
-        {/* component for cart contents */}
-        <CartContents />
+        {cart && cart?.products?.length > 0 ? (
+          <CartContents cart={cart} userId={userId} guestId={guestId} />
+        ) : (
+          <p>Your cart is empty.</p>
+        )}
       </div>
 
       {/* checkout button fixed at the bottom */}
       <div className="p-4 bg-white sticky bottom-0">
-        <button onClick={handleCheckout} className="w-full bg-black text-white py-3 rounded-lg font-semibold hover:bg-gray-800 transition">
-          Checkout
-        </button>
-        <p className="text-sm tracking-tighter text-gray-500 mt-2 text-center">
-          Shipping, taxes, and discount codes calculated at checkout.
-        </p>
+        {cart && cart?.products?.length > 0 && (
+          <>
+            <button
+              onClick={handleCheckout}
+              className="w-full bg-black text-white py-3 rounded-lg font-semibold hover:bg-gray-800 transition"
+            >
+              Checkout
+            </button>
+            <p className="text-sm tracking-tighter text-gray-500 mt-2 text-center">
+              Shipping, taxes, and discount codes calculated at checkout.
+            </p>
+          </>
+        )}
       </div>
     </div>
   );
